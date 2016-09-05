@@ -53,7 +53,8 @@ DispatchQueue.global(qos: .userInitiated).async {
 DispatchQueue.global(qos: .userInitiated).async {
     // ここに非UIの時間のかかる処理が入る。メインスレッドとは違うスレッドで実行される。
     DispatchQueue.main.async {
-        // UIの処理はメインスレッドで行う必要があるので、ここに記述する。時間のかかる処理はここに書いてはいけない。
+        // UIの処理はメインスレッドで行う必要があるので、ここに記述する。
+        // 時間のかかる処理はここに書いてはいけない。
     }
 }
 ```
