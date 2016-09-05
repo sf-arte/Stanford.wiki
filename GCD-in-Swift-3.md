@@ -8,7 +8,7 @@ dispatch queueはタスクを非同期に実行するための仕組みで，キ
 let queue = DispatchQueue(label: "label")
 ```
 #### 並列キュー
-タスクの終了を待たずに、次のタスクを並列に実行する。タスクの終了順は非同期の場合保証されない。アプリケーションで用意されているglobal dispatch queueの他に自分で生成することもできる。
+タスクの終了を待たずに、次のタスクを並列に実行する。タスクの終了順は非同期の場合保証されない。アプリケーションで用意されているglobal dispatch queueの他に、自分で生成することもできる。
 ```
 // global queueの取得
 let queue = DispatchQueue.global(qos: .userInitiated)
