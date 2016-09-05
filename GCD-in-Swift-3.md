@@ -21,7 +21,7 @@ let queue2 = DispatchQueue(label: "label", attributes: .concurrent)
 // main queueの取得
 let queue = DispatchQueue.main
 ```
-## QoS
+## QoS(Quality of Service)
 global queueには4種類の優先度の異なるキューが存在する。```DispatchQoS.QoSClass```で列挙されている。
 #### userInteractive
 アニメーションをする処理など、即座に反応する必要のあるタスクを追加する。
