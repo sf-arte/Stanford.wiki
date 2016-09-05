@@ -22,7 +22,7 @@ let queue2 = DispatchQueue(label: "label", attributes: .concurrent)
 let queue = DispatchQueue.main
 ```
 ## QoS(Quality of Service)
-global queueには4種類の優先度の異なるキューが存在する。```DispatchQoS.QoSClass```で列挙されている。
+global queueには4種類の優先度の異なるキューが存在する。`DispatchQoS.QoSClass`で列挙されている。
 #### userInteractive
 アニメーションをする処理など、即座に反応する必要のあるタスクを追加する。
 #### userInitiated
@@ -31,3 +31,20 @@ global queueには4種類の優先度の異なるキューが存在する。```D
 データのダウンロードなど、すぐに結果を必要としないタスクを追加する。
 #### background
 バックアップなど、バックグラウンドで動作するタスクを追加する。
+## dispatch queueへの追加
+Swiftではタスクは`() -> Void`のクロージャーとして記述する。
+#### 同期
+`sync`メソッドを使う。実行中のタスクが終了するまで次の行に進まない。
+```
+DispatchQueue(label: "label").sync {
+    print("Hello.")
+}
+```
+#### 非同期
+`async`メソッドを使う。実行中のタスクが終了のを待たずに次の行に進む。
+```
+DispatchQueue.global(qos: .userInitiated).async {
+    print("Hello.")
+}
+```
+
