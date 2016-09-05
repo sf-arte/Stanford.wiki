@@ -3,15 +3,29 @@ dispatch queueはタスクを非同期に実行するための仕組みで，キ
 ## dispatch queueの種類
 #### 直列キュー
 タスクを1つずつ実行するので、各タスクの終了は追加した順になる。キューは自分で生成する。
+```
+// 直列キューの生成
+let queue = DispatchQueue(label: "label")
+```
 #### 並列キュー
 タスクの終了を待たずに、次のタスクを並列に実行する。タスクの終了順は非同期の場合保証されない。アプリケーションで用意されているglobal dispatch queueの他に自分で生成することもできる。
+```
+// global queueの取得
+let queue = DispatchQueue.global(qos: .userInitiated)
+// 並列キューの生成
+let queue2 = DispatchQueue(label: "label", attributes: .concurrent)
+```
 #### main dispatch queue
 直列キュー。メインスレッドでタスクを実行する。UIの処理はここで行う必要がある。
+```
+// main queueの取得
+let queue = DispatchQueue.main
+```
 ## QoS
-global queueには4種類の優先度の異なるキューが存在する。
-#### user-interactive
+global queueには4種類の優先度の異なるキューが存在する。```DispatchQoS.QoSClass```で列挙されている。
+#### userInteractive
 アニメーションをする処理など、即座に反応する必要のあるタスクを追加する。
-#### user-initiated
+#### userInitiated
 マウスクリック時の処理など、場合によっては数秒かかっても良いタスクを追加する。
 #### utility
 データのダウンロードなど、すぐに結果を必要としないタスクを追加する。
