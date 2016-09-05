@@ -47,4 +47,13 @@ DispatchQueue.global(qos: .userInitiated).async {
     print("Hello.")
 }
 ```
-
+## 例
+時間のかかる処理の途中でUIに変更を加えたい時の例を示す。
+```
+DispatchQueue.global(qos: .userInitiated).async {
+    // ここに非UIの時間のかかる処理が入る。メインスレッドとは違うスレッドで実行される。
+    DispatchQueue.main.async {
+        // UIの処理はメインスレッドで行う必要があるので、ここに記述する。時間のかかる処理はここに書いてはいけない。
+    }
+}
+```
